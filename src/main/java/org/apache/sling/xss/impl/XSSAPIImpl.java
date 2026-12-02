@@ -111,9 +111,9 @@ public class XSSAPIImpl implements XSSAPI {
                 if (i >= -2000000000 && i <= 2000000000) {
                     return i;
                 }
-            } catch (Exception e) {
-                LOGGER.warn("Unable to get a valid integer from the input.", e);
-                LOGGER.debug("Integer input: {}", integer);
+            } catch (NumberFormatException e) {
+                LOGGER.warn("Unable to get a valid integer from the input.");
+                LOGGER.debug("Integer input: {}", integer, e);
             }
         }
 
@@ -132,9 +132,9 @@ public class XSSAPIImpl implements XSSAPI {
                 if (l >= -9000000000000000000L && l <= 9000000000000000000L) {
                     return l;
                 }
-            } catch (Exception e) {
-                LOGGER.warn("Unable to get a valid long from the input.", e);
-                LOGGER.debug("Long input: {}", source);
+            } catch (NumberFormatException e) {
+                LOGGER.warn("Unable to get a valid long from the input.");
+                LOGGER.debug("Long input: {}", source, e);
             }
         }
 
@@ -153,9 +153,9 @@ public class XSSAPIImpl implements XSSAPI {
                 if (d >= 0d && d <= Double.MAX_VALUE && !Double.isNaN(d) && !Double.isInfinite(d)) {
                     return d;
                 }
-            } catch (Exception e) {
-                LOGGER.warn("Unable to get a valid double from the input.", e);
-                LOGGER.debug("Double input: {}", source);
+            } catch (NumberFormatException e) {
+                LOGGER.warn("Unable to get a valid double from the input.");
+                LOGGER.debug("Double input: {}", source, e);
             }
         }
 
@@ -178,9 +178,9 @@ public class XSSAPIImpl implements XSSAPI {
                 if (val >= -10000 && val <= 10000) {
                     return Integer.toString(val);
                 }
-            } catch (Exception e) {
-                LOGGER.warn("Unable to get a valid dimension from the input.", e);
-                LOGGER.debug("Dimension input: {}", dimension);
+            } catch (NumberFormatException e) {
+                LOGGER.warn("Unable to get a valid dimension from the input.");
+                LOGGER.debug("Dimension input: {}", dimension, e);
             }
         }
 
