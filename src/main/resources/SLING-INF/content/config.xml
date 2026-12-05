@@ -851,14 +851,7 @@ http://www.w3.org/TR/html401/struct/global.html
 
         <!-- Stylesheet Tags -->
 
-        <tag name="style" action="validate">
-            <attribute name="type">
-                <literal-list>
-                    <literal value="text/css"/>
-                </literal-list>
-            </attribute>
-            <attribute name="media"/>
-        </tag>
+        <tag name="style" action="remove"/>
 
         <tag name="span" action="validate"/>
 
