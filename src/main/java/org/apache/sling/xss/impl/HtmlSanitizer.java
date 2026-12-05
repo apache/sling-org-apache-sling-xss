@@ -91,7 +91,11 @@ public class HtmlSanitizer {
 
         CssValidator cssValidator = customPolicy.getCssValidator();
         cssValidator.resetCssViolationCount();
-        org.owasp.html.HtmlSanitizer.sanitize(taintedHTML, dynamicPolicy, cssValidator.newStyleTagProcessor());
+        if (customPolicy.isStyleTagAllowed()) {
+            org.owasp.html.HtmlSanitizer.sanitize(taintedHTML, dynamicPolicy, cssValidator.newStyleTagProcessor());
+        } else {
+            org.owasp.html.HtmlSanitizer.sanitize(taintedHTML, dynamicPolicy);
+        }
         // CSS cleaning rewrites style attributes and style tag contents outside of the policy object;
         // include its violations in the error count so that XSSFilter#check cannot report input as
         // violation-free while XSSFilter#filter would strip parts of it
