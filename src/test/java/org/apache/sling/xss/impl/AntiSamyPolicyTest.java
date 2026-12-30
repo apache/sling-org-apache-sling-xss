@@ -255,16 +255,18 @@ public class AntiSamyPolicyTest {
             new TestInput(
                     "<style type=\"text/css\"><![CDATA[P {\n  font-family: \"Arial Unicode MS\";\n}\n]]></style>",
                     "font-family",
-                    true),
+                    false),
             new TestInput(
                     "<style type=\"text/css\"><![CDATA[P { margin-bottom: 0.08in; } ]]></style>",
                     "margin-bottom",
-                    true),
+                    false),
             new TestInput(
                     "<style type=\"text/css\"><![CDATA[\r\nP {\r\n margin-bottom: 0.08in;\r\n}\r\n]]></style>",
                     "margin-bottom",
-                    true),
-            new TestInput("<style>P {\n\tmargin-bottom: 0.08in;\n}\n", "margin-bottom", true),
+                    false),
+            new TestInput("<style>P {\n\tmargin-bottom: 0.08in;\n}\n", "margin-bottom", false),
+            new TestInput("<style>h1{background-image:url(image.png);color:green;}</style>", "background-image", false),
+            new TestInput("<div style=\"margin-bottom: 0.08in\">Test</div>", "margin-bottom", true),
             new TestInput("<font color=\"#fff\">Test</font>", "color=\"#fff\"", true),
             new TestInput("<font color=\"red\">Test</font>", "color=\"red\"", true),
             new TestInput("<font color=\"neonpink\">Test</font>", "color", false),

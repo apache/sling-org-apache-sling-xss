@@ -49,6 +49,7 @@ public class AntiSamyPolicyAdapter {
 
     private PolicyFactory policyFactory;
     private CssValidator cssValidator;
+    private final boolean styleTagAllowed;
 
     public AntiSamyPolicyAdapter(AntiSamyPolicy policy) {
         removeAttributeGuards();
@@ -103,6 +104,7 @@ public class AntiSamyPolicyAdapter {
             policyBuilder.allowWithoutAttributes(allowedEmptyTag);
         }
 
+        boolean allowStyleTag = false;
         // ------------ this is for the tag rules -------------
         Map<String, Tag> tagMap = policy.getTagRules();
         for (Map.Entry<String, Tag> tag : tagMap.entrySet()) {
@@ -112,6 +114,9 @@ public class AntiSamyPolicyAdapter {
                 // Tag.action
                 case AntiSamyActions.TRUNCATE:
                     policyBuilder.allowElements(tag.getValue().getName());
+                    if (CssValidator.STYLE_TAG_NAME.equals(tag.getValue().getName())) {
+                        allowStyleTag = true;
+                    }
                     break;
 
                 // filter: remove tags, but keep content,
@@ -126,6 +131,9 @@ public class AntiSamyPolicyAdapter {
                 case AntiSamyActions.VALIDATE:
                 case "":
                     policyBuilder.allowElements(tag.getValue().getName());
+                    if (CssValidator.STYLE_TAG_NAME.equals(tag.getValue().getName())) {
+                        allowStyleTag = true;
+                    }
                     boolean styleSeen = false;
                     // get the allowed Attributes for the tag
                     Map<String, Attribute> allowedAttributes = tag.getValue().getAttributeMap();
@@ -185,11 +193,19 @@ public class AntiSamyPolicyAdapter {
             }
         }
 
-        policyFactory = policyBuilder.allowTextIn(CssValidator.STYLE_TAG_NAME).toFactory();
+        if (allowStyleTag) {
+            policyBuilder.allowTextIn(CssValidator.STYLE_TAG_NAME);
+        }
+        this.styleTagAllowed = allowStyleTag;
+        policyFactory = policyBuilder.toFactory();
     }
 
     public PolicyFactory getHtmlCleanerPolicyFactory() {
         return policyFactory;
+    }
+
+    public boolean isStyleTagAllowed() {
+        return styleTagAllowed;
     }
 
     public Map<String, AttributePolicy> getDynamicAttributesPolicyMap() {

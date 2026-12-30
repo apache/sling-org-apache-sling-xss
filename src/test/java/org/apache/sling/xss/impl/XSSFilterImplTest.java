@@ -90,7 +90,8 @@ public class XSSFilterImplTest {
         List<Object[]> testData = new ArrayList<>();
         testData.add(new Object[] {"<link media=\"screen\">hello</link>", true});
         testData.add(new Object[] {"<link media=\"testingRege10\">hello</link>", true});
-        testData.add(new Object[] {"<style media=\"screen\">h1 {color:red;}</style>", true});
+        testData.add(new Object[] {"<style media=\"screen\">h1 {color:red;}</style>", false});
+        testData.add(new Object[] {"<style>h1{background-image:url(image.png);color:green;}</style>", false});
         testData.add(new Object[] {"<link type=\"text/css\">valid Test</link>", true});
         testData.add(new Object[] {"<body bgcolor=\"black\">valid Test</body>", true});
         testData.add(new Object[] {"<div background=\"green\">invalid Test</div>", false});
